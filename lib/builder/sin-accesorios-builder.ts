@@ -54,6 +54,7 @@ import {
       this.parts.accessories = []
       const name = this.generateName()
       const description = this.generateDescription()
+      
       return { parts: { ...this.parts }, name, description }
     }
   
