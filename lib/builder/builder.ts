@@ -1,6 +1,5 @@
 // Interfaz del Builder según el patrón Builder clásico.
 // Define el contrato para construir partes del robot y producir el resultado final.
-
 import {
   type HeadType,
   type TorsoType,
@@ -19,5 +18,5 @@ export interface Builder {
   addAccessory(accessory: Accessory): this
   removeAccessory(accessory: Accessory): this
   // Al ser una intterfaz, no se implementa el metodo build.
-  build(): Robot
+  build(): unknown
 }

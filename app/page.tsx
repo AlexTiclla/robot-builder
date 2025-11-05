@@ -21,6 +21,8 @@ import {
   type Robot,
 } from "@/lib"
 import { ArrowLeft, ArrowRight, RotateCcw, Sparkles } from "lucide-react"
+import { RobotSimple } from "@/lib/robot/robot-simple"
+import { RobotCompleto } from "@/lib/robot/robot-completo"
 
 const steps = ["Cabeza", "Torso", "Brazos", "Piernas", "Accesorios", "Resumen"]
 
@@ -41,7 +43,7 @@ export default function RobotBuilderPage() {
   const [selectedArms, setSelectedArms] = useState<ArmsType>()
   const [selectedLegs, setSelectedLegs] = useState<LegsType>()
   const [selectedAccessories, setSelectedAccessories] = useState<Accessory[]>([])
-  const [finalRobot, setFinalRobot] = useState<Robot | null>(null)
+  const [finalRobot, setFinalRobot] = useState<RobotCompleto | RobotSimple | null>(null)
 
 
   // Metodoo para cambiar el Builder al director. Cambia a Robot Completo.

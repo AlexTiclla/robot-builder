@@ -10,6 +10,9 @@ import {
     type Robot,
   } from "../robot/types"
   import { type Builder } from "./builder"
+  import { RobotCompleto } from "../robot/robot-completo"
+  import { RobotSimple } from "../robot/robot-simple"
+
   
   export class Director {
     private builder: Builder
@@ -29,7 +32,7 @@ import {
       arms: ArmsType,
       legs: LegsType,
       accessories?: Accessory[]
-    ): Robot {
+    ): RobotCompleto {
       this.builder.reset()
       // Setea las partes del robot, con la clase builder
       this.builder.setHead(head)
@@ -43,7 +46,7 @@ import {
         accessories.forEach(a => this.builder.addAccessory(a))
       }
   
-      return this.builder.build()
+      return this.builder.build() as RobotCompleto
     }
   
     // Construye un robot sin accesorios (independiente del concrete builder)
@@ -52,7 +55,7 @@ import {
       torso: TorsoType,
       arms: ArmsType,
       legs: LegsType
-    ): Robot {
+    ): RobotSimple {
       // Resete el builder
       this.builder.reset()
 
@@ -63,6 +66,6 @@ import {
       this.builder.setLegs(legs)
 
       // hace build del robot simple
-      return this.builder.build()
+      return this.builder.build() as RobotSimple
     }
   }
