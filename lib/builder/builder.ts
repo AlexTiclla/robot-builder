@@ -18,5 +18,6 @@ export interface Builder {
   setLegs(legs: LegsType): this
   addAccessory(accessory: Accessory): this
   removeAccessory(accessory: Accessory): this
+  // Al ser una intterfaz, no se implementa el metodo build.
   build(): Robot
 }

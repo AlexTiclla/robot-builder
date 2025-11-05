@@ -31,12 +31,14 @@ import {
       accessories?: Accessory[]
     ): Robot {
       this.builder.reset()
+      // Setea las partes del robot, con la clase builder
       this.builder.setHead(head)
       this.builder.setTorso(torso)
       this.builder.setArms(arms)
       this.builder.setLegs(legs)
   
       // si hay accesorios, se añaden uno a uno
+      // Es un robot completo, asi que hay accesorios o no
       if (accessories?.length) {
         accessories.forEach(a => this.builder.addAccessory(a))
       }
@@ -45,17 +47,22 @@ import {
     }
   
     // Construye un robot sin accesorios (independiente del concrete builder)
-    buildRobotSimple(
+    buildRobotSimple( // este esta en vano entonces.
       head: HeadType,
       torso: TorsoType,
       arms: ArmsType,
       legs: LegsType
     ): Robot {
+      // Resete el builder
       this.builder.reset()
+
+      // Setea las partes del robot simple, cabeza, torso, brazos, piernas
       this.builder.setHead(head)
       this.builder.setTorso(torso)
       this.builder.setArms(arms)
       this.builder.setLegs(legs)
+
+      // hace build del robot simple
       return this.builder.build()
     }
   }

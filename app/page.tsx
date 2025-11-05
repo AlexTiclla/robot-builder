@@ -28,7 +28,11 @@ export default function RobotBuilderPage() {
   const [currentStep, setCurrentStep] = useState(0)
 
   // Usamos Director con un ConcreteBuilder por defecto (RobotBuilder).
+  // Instanciamos al director en el cliente, en la interfaz.
   const [director] = useState(() => new Director(new RobotBuilder()))
+
+  // Ponemos a las variables usenoaccessorie y setUseNoAccessories a false
+  // es decir se usan accesorios por defecto
   const [useNoAccessories, setUseNoAccessories] = useState(false)
 
   // Estado UI: guardamos las elecciones y recién al final construimos con el Director.
@@ -39,32 +43,47 @@ export default function RobotBuilderPage() {
   const [selectedAccessories, setSelectedAccessories] = useState<Accessory[]>([])
   const [finalRobot, setFinalRobot] = useState<Robot | null>(null)
 
+
+  // Metodoo para cambiar el Builder al director. Cambia a Robot Completo.
   const switchToStandard = () => {
     director.changeBuilder(new RobotBuilder())
     setUseNoAccessories(false)
   }
 
+  // Metodoo para cambiar el Builder al director. Cambia a Robot Simple.
   const switchToNoAccessories = () => {
+    // Cuando se presiona 'Sin accesorios', se cambia el Builder a SinAccesoriosBuilder, que usa el
     director.changeBuilder(new SinAccesoriosBuilder())
     setUseNoAccessories(true)
-    setSelectedAccessories([])
+    setSelectedAccessories([]) // cuando se presiona -Sin accesorios- se setea el array selectedaccessories a vacio.
   }
 
+  // Aqui es donde se construye el robot con el Director y el Builder activo
+  // Aqui es donde, cuando se esta en el ultimo paso, se construye el robot
   const handleNext = () => {
     if (currentStep === steps.length - 1) {
-      // Construye usando el Director con el builder activo
-      const robot = director.buildRobotCompleto(
-        selectedHead!,
-        selectedTorso!,
-        selectedArms!,
-        selectedLegs!,
-        selectedAccessories
-      )
-      setFinalRobot(robot)
+      let robot;
+      if (useNoAccessories) {
+        robot = director.buildRobotSimple(
+          selectedHead!,
+          selectedTorso!,
+          selectedArms!,
+          selectedLegs!
+        );
+      } else {
+        robot = director.buildRobotCompleto(
+          selectedHead!,
+          selectedTorso!,
+          selectedArms!,
+          selectedLegs!,
+          selectedAccessories
+        );
+      }
+      setFinalRobot(robot);
     } else {
-      setCurrentStep((prev) => prev + 1)
+      setCurrentStep((prev) => prev + 1);
     }
-  }
+  };
 
   const handleBack = () => {
     setCurrentStep((prev) => prev - 1)
